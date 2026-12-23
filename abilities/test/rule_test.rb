@@ -58,6 +58,49 @@ describe Abilities::Rule do
         .must_equal [true, true, false, false]
     end
 
+    describe "with single table inheritance" do
+      # O que a regra usa de um model do ActiveRecord: `false` em uma subclasse que divide a tabela com a classe pai
+      let(:record) { Class.new { def self.descends_from_active_record? = superclass.superclass == Object } }
+      let(:media) { Class.new(record) }
+      let(:item) { Class.new(media) }
+      let(:image) { Class.new(item) }
+      let(:folder) { Class.new(media) }
+
+      def answers(role)
+        [media, item, image, folder, media.new, item.new, folder.new].map { |subject| role.can?(:show, subject) }
+      end
+
+      it "a grant to a subclass also answers for its parent class, but not for the parent's instances" do
+        items = item
+        expected = [true, true, true, false, false, true, false]
+
+        _(answers(role { can :show, items })).must_equal expected
+        _(answers(role { can(:show, items) { true } })).must_equal expected
+      end
+
+      it "only the direct parent" do
+        images = image
+
+        _(answers(role { can :show, images })).must_equal [false, true, true, false, false, false, false]
+      end
+
+      it "a denial does too, unless it has a condition" do
+        items = item
+
+        _(answers(role { can :show, :all; cannot :show, items })) # rubocop:disable Style/Semicolon
+          .must_equal [false, false, false, true, true, false, true]
+        _(answers(role { can :show, :all; cannot(:show, items) { true } })) # rubocop:disable Style/Semicolon
+          .must_equal [true, true, true, true, true, false, true]
+      end
+
+      it "an audience too" do
+        items = item
+        reader = role { audience :owner, items }
+
+        _([media, folder].map { |subject| reader.audience?(:owner, subject) }).must_equal [true, false]
+      end
+    end
+
     it "a module includes what has it" do
       tagged = Module.new
       page = Class.new { include tagged }
