@@ -1,0 +1,42 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Roda a suíte de cada gem, cada uma em um processo só dela.
+#
+# usage:
+#   bin/test                            # todas
+#   bin/test params actions             # só estas
+#   SEED=123 bin/test params            # a mesma ordem de uma execução anterior
+#   bundle exec appraisal bin/test      # todas, em cada versão do Rails (@see Appraisals)
+
+require "rbconfig"
+
+ROOT = File.expand_path("..", __dir__)
+
+# XXX: absoluto, porque cada suíte roda na pasta da sua gem
+ENV["BUNDLE_GEMFILE"] = File.expand_path(ENV.fetch("BUNDLE_GEMFILE", "Gemfile"), ROOT)
+
+# A pasta de cada gem, pelo nome. A de `app_support` é a raiz, e as outras ficam dentro dela.
+gem_roots = Dir.glob(File.join(ROOT, "{,*/}*.gemspec")).to_h do |gemspec|
+  [File.basename(gemspec, ".gemspec"), File.dirname(gemspec)]
+end
+available = gem_roots.keys.sort
+names = ARGV.empty? ? available : ARGV
+
+unknown = names - available
+abort "gem desconhecida: #{unknown.join(", ")}. As disponíveis são: #{available.join(", ")}" if unknown.any?
+
+failed = names.reject do |name|
+  puts "== #{name}"
+
+  gem_root = gem_roots.fetch(name)
+  files = Dir.glob(File.join(gem_root, "test/**/*_test.rb"))
+  # XXX: sem esta checagem, uma gem sem testes passaria
+  abort "nenhum teste em #{gem_root}" if files.empty?
+
+  # XXX: não carregue os arquivos com `-r`. O Minitest ignoraria um que falha na carga, e rodaria só os outros.
+  system(RbConfig.ruby, "-r", "bundler/setup", "-e", "ARGV.shift(ARGV.size).each { |file| require file }", *files,
+         chdir: gem_root)
+end
+
+abort "falharam: #{failed.join(", ")}" if failed.any?

@@ -1,0 +1,195 @@
+# ref: https://docs.rubocop.org
+#
+# O alvo é o menor Ruby aceito: uma sintaxe mais nova é um erro, menos `it` (@see Lint/ItWithoutArgumentsInBlock).
+---
+AllCops:
+  TargetRubyVersion: 3.3
+  NewCops: disable # o padrão, `pending`, também não os liga, mas lista todos em um aviso a cada execução
+  Exclude:
+    - "gemfiles/**/*" # gerados pelo Appraisal
+    - "tmp/**/*"
+    - "vendor/**/*"
+
+Bundler/OrderedGems:
+  Enabled: false
+
+
+Layout/ArgumentAlignment:
+  Enabled: false
+
+Layout/HashAlignment:
+  Enabled: false
+
+Layout/CommentIndentation:
+  Enabled: false
+
+Layout/EmptyLines:
+  Enabled: false
+
+Layout/EmptyLineBetweenDefs:
+  NumberOfEmptyLines: [1, 2] # min: 1, max: 2
+
+Layout/ExtraSpacing:
+  AllowForAlignment: true
+  AllowBeforeTrailingComments: true
+
+Layout/EmptyLinesAroundBlockBody:
+  Enabled: false
+
+Layout/EmptyLinesAroundClassBody:
+  Enabled: false
+
+Layout/EmptyLinesAroundExceptionHandlingKeywords:
+  Enabled: false
+
+Layout/EmptyLinesAroundModuleBody:
+  Enabled: false
+
+Layout/EmptyLinesAroundArguments:
+  Enabled: false
+
+Layout/FirstArrayElementIndentation:
+  EnforcedStyle: consistent
+
+Layout/FirstHashElementIndentation:
+  EnforcedStyle: consistent
+
+Layout/LineLength:
+  Max: 120
+
+Layout/MultilineMethodCallIndentation:
+  Enabled: false
+
+
+Lint/AmbiguousBlockAssociation:
+  Exclude:
+    - "**/test/**/*"
+
+Lint/AmbiguousOperator:
+  Enabled: false
+
+# XXX: `[1].map { it + 1 }` só funciona a partir do Ruby 3.4. Antes, `it` é lido como um método, e não como um erro de
+# sintaxe. Quem o recusa é este cop, que não vem ligado.
+Lint/ItWithoutArgumentsInBlock:
+  Enabled: true
+
+Lint/UnderscorePrefixedVariableName:
+  Enabled: false
+
+
+Metrics/AbcSize:
+  Max: 32  # default: 17
+
+Metrics/BlockLength:
+  Exclude:
+    - "**/*.gemspec"
+    - "**/test/**/*.rb"
+
+Metrics/ClassLength:
+  Max: 300
+  Exclude:
+    - "**/test/**/*.rb"
+
+Metrics/CyclomaticComplexity:
+  Max: 8
+
+Metrics/MethodLength:
+  Max: 30
+
+Metrics/ModuleLength:
+  Exclude:
+    - "**/test/**/*.rb"
+
+
+Naming/MethodParameterName:
+  MinNameLength: 2  # para permitir `km`, por ex.
+
+Naming/RescuedExceptionsVariableName:
+  Enabled: false
+
+Naming/VariableNumber:
+  Enabled: false  # para permitir ambos: `var_1` e `var1`
+
+
+Style/AccessorGrouping:
+  Enabled: false
+
+Style/AndOr:
+  EnforcedStyle: conditionals
+
+Style/AsciiComments:
+  Enabled: false
+
+Style/BlockComments:
+  Enabled: false
+
+Style/ClassAndModuleChildren:
+  Exclude:
+    - "**/test/**/*_test.rb"
+
+# XXX: usamos comentários após `end` em diversos blocos do..end de DSL.
+Style/CommentedKeyword:
+  Enabled: false
+
+Style/Documentation:
+  Exclude:
+    - "**/test/**/*_test.rb"
+
+Style/DoubleNegation:
+  Enabled: false
+
+Style/EmptyCaseCondition:
+  Enabled: false
+
+Style/FrozenStringLiteralComment:
+  EnforcedStyle: always
+
+Style/GuardClause:
+  Enabled: false
+
+Style/HashAsLastArrayItem:
+  Enabled: false
+
+Style/HashSyntax:
+  EnforcedShorthandSyntax: never
+
+Style/Lambda:
+  Enabled: false
+
+Style/ModuleFunction:
+  Enabled: false # there area differences between `module_function` and `extend self` (e.g. private methods)
+
+Style/NegatedIf:
+  Enabled: false
+
+Style/NumericLiterals:
+  Enabled: false
+
+Style/RedundantPercentQ:
+  Enabled: false
+
+Style/RescueModifier:
+  Enabled: false
+
+Style/RescueStandardError:
+  Enabled: false
+
+Style/StringLiterals:
+  # crystal <3
+  EnforcedStyle: double_quotes
+
+Style/StringLiteralsInInterpolation:
+  # crystal <3
+  EnforcedStyle: double_quotes
+
+Style/SymbolArray:
+  Enabled: false
+
+Style/TrailingCommaInArrayLiteral:
+  Enabled: false
+
+Style/TrailingCommaInHashLiteral:
+  Enabled: false
+
+Style/WordArray:
+  Enabled: false

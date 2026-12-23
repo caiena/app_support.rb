@@ -1,0 +1,10 @@
+/.bundle/
+/.ruby-lsp/
+/pkg/
+/tmp/
+/vendor/bundle/
+*.gem
+
+# Só os gemfiles são versionados: sem o lock, cada execução testa as versões mais novas que eles aceitam
+/gemfiles/*.lock
+/gemfiles/.bundle/
