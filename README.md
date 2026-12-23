@@ -90,13 +90,8 @@ bundle install && bundle exec appraisal install && bundle exec appraisal bin/tes
 
 ## Versões
 
-As cinco têm sempre a mesma versão, a do arquivo `VERSION`. A `actions` depende da `params`, e a `app_support` das
-outras quatro, exatamente nessa versão. Para mudá-la:
-
-1. Altere `VERSION`.
-2. Descreva a mudança no `CHANGELOG.md` de cada gem que mudou. As outras sobem de versão sem uma entrada.
-3. Rode `bundle lock --local`, que atualiza o `Gemfile.lock`.
-4. Depois do commit, crie a tag com o mesmo número, como `v0.1.0`. Ela vale para as cinco.
+As cinco têm sempre a mesma versão, a do arquivo `VERSION`, e uma só tag. As branches, os números e o passo a passo de um
+release estão em [doc/RELEASING.md](doc/RELEASING.md).
 
 O `allowed_push_host` dos gemspecs é vazio de propósito: impede que sejam publicadas por engano.
 
