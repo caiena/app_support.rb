@@ -60,8 +60,7 @@ result.value          # => nil
 result.errors_as_json # => { reader: [{ error: :missing }], days: [{ error: :greater_than, value: 0, count: 0 }], book: [{ error: :lent }] }
 ```
 
-**Dentro de uma subclasse de `Thor` ou de `Abilities::Role`, escreva `::Actions`.** Lá, `Actions` é outro módulo, do Thor
-ou do CanCanCan.
+**Dentro de uma subclasse de `Thor`, escreva `::Actions`.** Lá, `Actions` é um módulo do Thor.
 
 ## Parâmetros
 

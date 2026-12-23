@@ -8,7 +8,7 @@ que só reúne as quatro.
 | [params](params/README.md) | `Params` | declarar, converter e validar parâmetros | `activemodel` e `bigdecimal` |
 | [actions](actions/README.md) | `Actions` | operações de negócio, uma classe por operação | `activemodel` e `params` |
 | [models](models/README.md) | `Models` | models sem banco de dados | `activemodel` |
-| [abilities](abilities/README.md) | `Abilities` | papéis e controle de acesso | `cancancan` |
+| [abilities](abilities/README.md) | `Abilities` | papéis e controle de acesso | só as comuns, abaixo |
 
 As quatro dependem também de `activesupport` e de `zeitwerk`. Aceitam Ruby 3.3 ou maior e Rails 8.
 

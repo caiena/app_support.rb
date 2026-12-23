@@ -46,9 +46,9 @@ describe Abilities::Ability do
     it "gives the extra arguments to the roles" do
       by_ana = role { can(:read, String) { |_title, name| name == "Ana" } }
 
-      _(ability(nothing, by_ana).can?(:read, "Iracema", nil, "Ana")).must_equal true
-      _(ability(nothing, by_ana).can?(:read, "Iracema", nil, "Bia")).must_equal false
-      _(ability(nothing, by_ana).cannot?(:read, "Iracema", nil, "Bia")).must_equal true
+      _(ability(nothing, by_ana).can?(:read, "Iracema", "Ana")).must_equal true
+      _(ability(nothing, by_ana).can?(:read, "Iracema", "Bia")).must_equal false
+      _(ability(nothing, by_ana).cannot?(:read, "Iracema", "Bia")).must_equal true
     end
   end
 

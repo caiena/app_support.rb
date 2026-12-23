@@ -12,13 +12,8 @@ module Abilities
   #     end
   #   end
   #
-  # As regras (`can` e `cannot`) e as consultas (`can?`, `cannot?` e `authorize!`) são as do CanCanCan:
-  # https://github.com/CanCanCommunity/cancancan/tree/develop/docs
-  #
   # XXX: dentro de um papel, vale a última regra que casa com a ação e com o recurso.
   class Role
-    include CanCan::Ability
-
     # Um papel com as regras do bloco. Os argumentos são os do construtor.
     #
     #   Abilities::Role.build { can :read, :all }
@@ -27,6 +22,39 @@ module Abilities
       role.instance_eval(&block)
 
       role
+    end
+
+    # Concede ações em recursos. Cada um é um só ou uma lista.
+    #
+    #   can :read, :all
+    #   can [:update, :destroy], Book, state: "draft"
+    #   can(:show, Book) { |book| book.published? }
+    def can(actions, subjects, **conditions, &block)
+      rules << Rule.new(true, actions, subjects, conditions, block)
+    end
+
+    # Nega o que uma regra anterior deste papel concedeu. Os argumentos são os de `can`.
+    def cannot(actions, subjects, **conditions, &block)
+      rules << Rule.new(false, actions, subjects, conditions, block)
+    end
+
+    # Os outros argumentos são entregues ao bloco da regra, depois do recurso.
+    def can?(action, subject, *args)
+      action = action.to_sym
+      rule = rules.reverse_each.find { |candidate| candidate.match?(action, subject, args) }
+
+      rule ? rule.grant? : false
+    end
+
+    def cannot?(...)
+      !can?(...)
+    end
+
+    # Retorna o recurso, ou levanta AccessDenied.
+    def authorize!(action, subject, *args, message: nil)
+      raise AccessDenied.new(message, action, subject, args) if cannot?(action, subject, *args)
+
+      subject
     end
 
     # Concede uma audiência: que recorte do recurso o papel alcança.
@@ -53,6 +81,13 @@ module Abilities
     # só teria efeito depois de `revoke_audience`, que ele anularia.
     def audience?(level, resource)
       can? "audience:#{level}", resource
+    end
+
+    private
+
+    # XXX: criado no primeiro uso, porque uma subclasse pode ter um construtor que não chama `super`
+    def rules
+      @rules ||= []
     end
   end
 end

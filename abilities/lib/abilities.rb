@@ -3,9 +3,7 @@
 require "active_support"
 require "active_support/core_ext/class/attribute"
 require "active_support/core_ext/object/blank"
-require "active_support/core_ext/string/inflections"
 require "active_support/i18n"
-require "cancancan"
 require "zeitwerk"
 
 # XXX: antes de `module Abilities`. É ao ver esse módulo ser criado que o Zeitwerk passa a carregar os arquivos de

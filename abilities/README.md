@@ -6,7 +6,7 @@ Biblioteca de controle de acesso: papéis com regras, e a união dos papéis de 
 - **Uma ability** junta os papéis de um ator. Basta um deles permitir.
 - **As audiências** dizem que parte de um recurso o ator alcança: só o que é público, o que é dele ou tudo.
 - **Não conhece nada da aplicação que a usa**, como contas, tokens ou nomes de papéis, nem o Rails ou as nossas outras
-  bibliotecas. Só depende de `cancancan`, `activesupport` e `zeitwerk`.
+  bibliotecas. Só depende de `activesupport` e `zeitwerk`.
 
 ## Exemplo
 
@@ -53,8 +53,8 @@ librarian.max_audience(Loan)       # => :public
 
 ## Papéis
 
-As regras são as do [CanCanCan](https://github.com/CanCanCommunity/cancancan/tree/develop/docs): `can` e `cannot`, com
-uma ação, um recurso e uma condição. O que nenhuma regra concede é negado.
+As regras são `can`, que concede, e `cannot`, que nega. Cada uma tem ações, recursos e, se precisar, uma condição. O que
+nenhuma regra concede é negado.
 
 ```ruby
 role = Abilities::Role.build do
@@ -75,6 +75,22 @@ role.can?(:update, draft) # => true
 - **Uma condição falsa não nega.** A regra só deixa de casar, e uma anterior ainda pode conceder.
 - **A condição só é testada com uma instância.** `role.can?(:update, Book)` é `true`: responde se algum livro pode ser
   alterado. Depois de carregar o registro, pergunte de novo com ele.
+- **A condição é um bloco ou um Hash**, e nunca os dois. O bloco recebe o recurso e os outros argumentos de `can?`. O
+  Hash tem os valores esperados de cada atributo:
+
+  ```ruby
+  reviewer = Abilities::Role.build do
+    can :show, Book, state: ["draft", "review"]
+    can(:comment, Book) { |book, reader| book.state == "review" && reader == "Ana" }
+  end
+
+  reviewer.can?(:show, draft)           # => true
+  reviewer.can?(:comment, draft, "Ana") # => false
+  ```
+
+  Um valor pode ser um só, um Array ou um Range. Um symbol também casa com o texto equivalente. Um Hash dentro de outro
+  levanta `ArgumentError`: use um bloco.
+- **Um `cannot` com uma condição não nega a classe**, só as instâncias que casam.
 - **O recurso também pode ser um texto ou um symbol**, para o que não tem uma classe. `"Book"` e `Book` são recursos
   diferentes: uma regra para um não vale para o outro.
 - **`Role.build`** cria um papel com as regras de um bloco, útil em testes. Os argumentos são os do construtor.
@@ -86,7 +102,7 @@ ordem.
 
 - **Basta um papel permitir.** O `cannot` de um papel só vale nele, e não retira o que outro concede.
 - **Sem papéis, tudo é negado.**
-- **`authorize!`** retorna `true` ou levanta um erro. O CanCanCan retorna o recurso.
+- **`authorize!`** retorna `true` ou levanta um erro. Em um papel, retorna o recurso.
 
 ### Erros
 
@@ -98,8 +114,8 @@ rescue Abilities::AccessDenied => e
 end
 ```
 
-- **`Abilities::AccessDenied`** é a classe de erro do CanCanCan, com outro nome. A mensagem vem de `message:`, em
-  `authorize!`, ou do [I18n](https://github.com/CanCanCommunity/cancancan/blob/develop/docs/translations.md).
+- **`Abilities::AccessDenied`** tem a ação em `action`, o recurso em `subject` e os outros argumentos em `conditions`. A
+  mensagem vem de `message:`, em `authorize!`, ou de `unauthorized.default`, no I18n.
 - **Se nenhum papel autorizar, o erro é o do primeiro.**
 - **Em `authorize!`, uma exceção em uma condição não interrompe a consulta.** Qualquer erro, e não só uma negativa, leva
   ao próximo papel. Se um deles autorizar, a exceção é descartada, sem nenhum registro.
@@ -138,9 +154,15 @@ LibraryAbility.meet_audience(:public, :admin) # => :public
 - **Cada nível é independente.** Conceder `:admin` não concede `:public`, e `audience?(:public, …)` continua `false`.
   Quem aplica a ordem é `max_audience`.
 - **`revoke_audience`** retira um nível de um recurso. Precisa vir depois da concessão, e só vale neste papel.
-- **`can :manage, :all` concede também todas as audiências**, porque cada uma é uma regra do CanCanCan.
+- **`can :manage, :all` concede também todas as audiências**, porque cada uma também é uma regra.
 
 ## Carga
 
 Quem carrega a gem é o Bundler. Ela não é recarregada em desenvolvimento: depois de alterá-la, reinicie a aplicação
 (@see [o README da família](../README.md#carga)).
+
+## Inspiração
+
+As regras são inspiradas no [CanCanCan](https://github.com/CanCanCommunity/cancancan), com os mesmos nomes e a mesma
+precedência. Esta biblioteca não depende dele, e não tem `accessible_by`, os métodos para controllers, as regras por
+atributo nem o `alias_action`.
