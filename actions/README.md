@@ -6,8 +6,8 @@ resultado que diz se deu certo.
 - **Os parâmetros usam a DSL da [Params](../params/README.md)**, com tipos estritos e valores padrão.
 - **Todos os erros de uma vez**, em um `ActiveModel::Errors`: os dos parâmetros e os das regras da action.
 - **Um model pode expor suas actions** como métodos.
-- **Não conhece nada da aplicação que a usa**, nem o Rails ou o ActiveRecord. Só depende da Params, de `activemodel`, de
-  `activesupport` e de `zeitwerk`.
+- **Não conhece nada da aplicação que a usa**, nem o Rails ou o ActiveRecord. Só depende da Params, de `activemodel` e
+  de `activesupport`.
 
 ## Exemplo
 

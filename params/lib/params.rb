@@ -10,15 +10,24 @@ require "active_support/core_ext/string/inflections"
 require "active_model"
 require "bigdecimal"
 require "date"
-require "zeitwerk"
-
-# XXX: antes de `module Params`. É ao ver esse módulo ser criado que o Zeitwerk passa a carregar os arquivos de
-# `params/`.
-Zeitwerk::Loader.for_gem.setup
 
 # Declaração, conversão e validação de parâmetros sobre o ActiveModel (@see README.md)
-#
-# XXX: aqui só entram requires de outras bibliotecas. Os arquivos de `params/` são carregados pelo Zeitwerk, e não por
-# um `require`.
 module Params
 end
+
+# Todos os arquivos da gem. Um que usa outro na carga, como a classe pai, vem depois dele.
+require_relative "params/types"
+require_relative "params/types/base"
+require_relative "params/types/boolean"
+require_relative "params/types/date"
+require_relative "params/types/date_time"
+require_relative "params/types/decimal"
+require_relative "params/types/instance"
+require_relative "params/types/integer"
+require_relative "params/types/string"
+require_relative "params/param"
+require_relative "params/concern"
+require_relative "params/parser"
+require_relative "params/schema"
+require_relative "params/invalid_error"
+require_relative "params/controller"

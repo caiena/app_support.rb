@@ -8,9 +8,9 @@ que só reúne as quatro.
 | [params](params/README.md) | `Params` | declarar, converter e validar parâmetros | `activemodel` e `bigdecimal` |
 | [actions](actions/README.md) | `Actions` | operações de negócio, uma classe por operação | `activemodel` e `params` |
 | [models](models/README.md) | `Models` | models sem banco de dados | `activemodel` |
-| [abilities](abilities/README.md) | `Abilities` | papéis e controle de acesso | só as comuns, abaixo |
+| [abilities](abilities/README.md) | `Abilities` | papéis e controle de acesso | só `activesupport` |
 
-As quatro dependem também de `activesupport` e de `zeitwerk`. Aceitam Ruby 3.3 ou maior e Rails 8.
+As quatro dependem de `activesupport`. Aceitam Ruby 3.3 ou maior e Rails 8.
 
 **Nenhuma conhece a aplicação que a usa**, e só a Actions conhece outra gem daqui. Uma aplicação deve citá-las nas suas
 classes base, como `ApplicationAction` e `ApplicationAbility`, e usar essas classes no resto do código.
@@ -44,12 +44,15 @@ a aplicação nem iniciar, com um erro como `uninitialized constant Params`, a c
 
 ## Carga
 
-O Bundler carrega as gems no boot, e cada uma carrega os próprios arquivos com o seu Zeitwerk. Por isso:
+O Bundler carrega as gems no boot, e cada uma carrega todos os seus arquivos de uma vez, com `require_relative`. Por
+isso:
 
 - **Depois de alterar uma gem, reinicie o servidor, o Sidekiq e o console.** Elas não são recarregadas em
   desenvolvimento. As classes da aplicação que as usam continuam sendo.
-- **Nunca use `require` entre os arquivos de uma gem.** Só `lib/<nome>.rb` tem requires, e só de outras bibliotecas.
-- **Um arquivo novo segue o nome da constante**: `Params::Types::Date` fica em `params/lib/params/types/date.rb`.
+- **Um arquivo novo precisa de um `require_relative` em `lib/<nome>.rb`**, depois dos que ele usa na carga, como a sua
+  classe pai. Um teste da `app_support` falha se faltar algum.
+- **Os outros arquivos de uma gem não têm requires.** Os de outras bibliotecas também ficam em `lib/<nome>.rb`.
+- **O arquivo segue o nome da constante**: `Params::Types::Date` fica em `params/lib/params/types/date.rb`.
 
 ## Testes
 

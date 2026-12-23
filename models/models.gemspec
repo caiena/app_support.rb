@@ -20,5 +20,4 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency "activemodel", ">= 8.0", "< 9"
   spec.add_dependency "activesupport", ">= 8.0", "< 9"
-  spec.add_dependency "zeitwerk", ">= 2.6.9", "< 3"
 end

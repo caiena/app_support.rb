@@ -14,8 +14,6 @@ describe Params do
       require "params"
       require "params"
 
-      Zeitwerk::Loader.eager_load_all
-
       module Paginated
         extend Params::Concern
 

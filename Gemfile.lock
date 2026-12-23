@@ -3,12 +3,10 @@ PATH
   specs:
     abilities (0.2.0.pre.dev)
       activesupport (>= 8.0, < 9)
-      zeitwerk (>= 2.6.9, < 3)
     actions (0.2.0.pre.dev)
       activemodel (>= 8.0, < 9)
       activesupport (>= 8.0, < 9)
       params (= 0.2.0.pre.dev)
-      zeitwerk (>= 2.6.9, < 3)
     app_support (0.2.0.pre.dev)
       abilities (= 0.2.0.pre.dev)
       actions (= 0.2.0.pre.dev)
@@ -17,12 +15,10 @@ PATH
     models (0.2.0.pre.dev)
       activemodel (>= 8.0, < 9)
       activesupport (>= 8.0, < 9)
-      zeitwerk (>= 2.6.9, < 3)
     params (0.2.0.pre.dev)
       activemodel (>= 8.0, < 9)
       activesupport (>= 8.0, < 9)
       bigdecimal (>= 3.1, < 5)
-      zeitwerk (>= 2.6.9, < 3)
 
 GEM
   remote: https://rubygems.org/
@@ -103,7 +99,6 @@ GEM
       unicode-emoji (~> 4.3)
     unicode-emoji (4.3.0)
     uri (1.1.4)
-    zeitwerk (2.8.3)
 
 PLATFORMS
   aarch64-linux-gnu

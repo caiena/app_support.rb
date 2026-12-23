@@ -12,6 +12,8 @@ Sem a dependência do CanCanCan: as regras agora são desta biblioteca, com os m
 - **Não existem mais** `accessible_by`, os métodos para controllers, as regras por atributo, `alias_action`, `merge` e
   condições com um Hash dentro de outro. O matcher `be_able_to`, do RSpec, também era do CanCanCan.
 
+A gem também não depende mais do Zeitwerk: todos os arquivos são carregados no boot.
+
 ## 0.1.0
 
 Primeira versão. Os papéis, a ability que os une e as audiências, sobre o CanCanCan.

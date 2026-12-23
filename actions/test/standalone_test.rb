@@ -14,8 +14,6 @@ describe Actions do
       require "actions"
       require "actions"
 
-      Zeitwerk::Loader.eager_load_all
-
       class RenameAction < Actions::Action
         params do
           required :book, :object, class_name: "Book"

@@ -6,8 +6,8 @@ Biblioteca para declarar, converter e validar parâmetros, sobre o ActiveModel.
 - **Tipos estritos:** `"abc"` não vira `0`, e `"banana"` não vira `true`.
 - **Diferencia chave ausente de `null`**, o que um PATCH precisa.
 - **Erros só com códigos**, no mesmo formato dos erros de um model.
-- **Funciona sem controller**, e não conhece nada da aplicação que a usa. Só depende de `activemodel`, `activesupport`,
-  `bigdecimal` e `zeitwerk`.
+- **Funciona sem controller**, e não conhece nada da aplicação que a usa. Só depende de `activemodel`, `activesupport`
+  e `bigdecimal`.
 
 Documentação:
 

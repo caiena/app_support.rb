@@ -17,8 +17,6 @@ describe "app_support" do
       require "json"
       require "app_support"
 
-      Zeitwerk::Loader.eager_load_all
-
       # O que foi definido por algum arquivo daqui.
       #
       # XXX: só o `lib` de cada gem, e não a raiz: as dependências também podem estar nela, em `vendor/bundle`
@@ -27,16 +25,27 @@ describe "app_support" do
         Object.const_source_location(name).first.to_s.start_with?(*libs)
       end
 
-      $stdout.write JSON.generate(ours.sort)
+      files = libs.flat_map { |lib| Dir.glob(File.join(lib, "**/*.rb")) }
+
+      $stdout.write JSON.generate(ours: ours.sort, files: files.size, not_loaded: files - $LOADED_FEATURES)
     RUBY
   end
 
-  it "loads the four gems, and defines nothing else" do
+  let(:loaded) do
     lib = File.join(root, "lib")
     stdout, stderr, status = Open3.capture3(RbConfig.ruby, "-I", lib, "-", root, stdin_data: script)
     assert status.success?, stderr
 
-    _(JSON.parse(stdout)).must_equal %w[Abilities Actions Models Params]
+    JSON.parse(stdout)
+  end
+
+  it "loads the four gems, and defines nothing else" do
+    _(loaded["ours"]).must_equal %w[Abilities Actions Models Params]
+  end
+
+  it "every file of the gems has a require_relative" do
+    _(loaded["files"]).must_be :>, 5
+    _(loaded["not_loaded"]).must_equal []
   end
 
 end

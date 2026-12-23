@@ -14,8 +14,6 @@ describe Abilities do
       require "abilities"
       require "abilities"
 
-      Zeitwerk::Loader.eager_load_all
-
       Book = Struct.new(:state)
 
       reader = Abilities::Role.build do

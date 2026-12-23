@@ -14,8 +14,6 @@ describe Models do
       require "models"
       require "models"
 
-      Zeitwerk::Loader.eager_load_all
-
       I18n.backend.store_translations(:en, activerecord: { enums: { book: { state: { lent: "On loan" } } } })
 
       class Author < Models::Model

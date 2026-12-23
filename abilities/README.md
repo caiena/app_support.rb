@@ -6,7 +6,7 @@ Biblioteca de controle de acesso: papéis com regras, e a união dos papéis de 
 - **Uma ability** junta os papéis de um ator. Basta um deles permitir.
 - **As audiências** dizem que parte de um recurso o ator alcança: só o que é público, o que é dele ou tudo.
 - **Não conhece nada da aplicação que a usa**, como contas, tokens ou nomes de papéis, nem o Rails ou as nossas outras
-  bibliotecas. Só depende de `activesupport` e `zeitwerk`.
+  bibliotecas. Só depende de `activesupport`.
 
 ## Exemplo
 

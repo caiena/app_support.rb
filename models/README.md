@@ -7,7 +7,7 @@ associações, validações e JSON.
 - **Tolerante:** converte como o Rails e ignora atributos desconhecidos. Um campo a mais na resposta de uma API não
   quebra quem a consome.
 - **Não conhece nada da aplicação que a usa**, nem o Rails, o ActiveRecord ou as nossas outras bibliotecas. Só depende
-  de `activemodel`, `activesupport` e `zeitwerk`.
+  de `activemodel` e `activesupport`.
 
 ## Exemplo
 

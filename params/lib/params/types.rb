@@ -22,8 +22,7 @@ module Params
 
       private
 
-      # XXX: montado no primeiro uso, e não na carga do módulo, para que cada tipo seja carregado pelo Zeitwerk
-      # quando este arquivo já terminou de definir o que eles usam.
+      # XXX: montado no primeiro uso, e não na carga do módulo: os tipos são carregados depois deste arquivo
       def registry
         @registry ||= {
           string: Types::String.new,
