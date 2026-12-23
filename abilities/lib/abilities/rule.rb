@@ -42,12 +42,24 @@ module Abilities
     end
 
     def match_subject?(subject)
-      @subjects.any? { |own| own == :all || own == subject || (own.is_a?(Module) && kind_of_module?(subject, own)) }
+      @subjects.any? do |own|
+        next true if own == :all || own == subject
+
+        own.is_a?(Module) && (kind_of_module?(subject, own) || sti_parent?(subject, own))
+      end
     end
 
     # Uma instância do módulo, ou uma classe que descende dele
     def kind_of_module?(subject, mod)
       subject.is_a?(mod) || (subject.is_a?(Module) && subject <= mod)
+    end
+
+    # A classe pai de um model com STI (herança em uma só tabela): parte dos seus registros é da subclasse.
+    #
+    # XXX: como no CanCanCan, só vale para o pai direto, e também para um `cannot`. Reconhece o ActiveRecord por este
+    # método dele, para não depender da gem.
+    def sti_parent?(subject, mod)
+      mod.respond_to?(:descends_from_active_record?) && !mod.descends_from_active_record? && mod.superclass == subject
     end
 
     # XXX: uma classe não tem como ser testada. Um `can` com condição responde que algum registro pode ser alcançado, e

@@ -91,6 +91,9 @@ role.can?(:update, draft) # => true
   Um valor pode ser um só, um Array ou um Range. Um symbol também casa com o texto equivalente. Um Hash dentro de outro
   levanta `ArgumentError`: use um bloco.
 - **Um `cannot` com uma condição não nega a classe**, só as instâncias que casam.
+- **Uma regra para uma classe vale para as suas subclasses.** Com STI, no ActiveRecord, vale também para a classe pai
+  direta, mas não para as instâncias dela: se `Novel` herda de `Book`, `can :show, Novel` responde `true` para `Book`,
+  porque alguns livros podem ser vistos. Do mesmo modo, um `cannot :show, Novel` sem condição nega `Book`.
 - **O recurso também pode ser um texto ou um symbol**, para o que não tem uma classe. `"Book"` e `Book` são recursos
   diferentes: uma regra para um não vale para o outro.
 - **`Role.build`** cria um papel com as regras de um bloco, útil em testes. Os argumentos são os do construtor.
