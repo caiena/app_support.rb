@@ -19,7 +19,7 @@ classes base, como `ApplicationAction` e `ApplicationAbility`, e usar essas clas
 
 ```ruby
 # Gemfile
-git "https://github.com/caiena/app_support.rb", tag: "v0.1.0" do
+git "https://github.com/caiena/app_support.rb", tag: "v0.2.0" do
   gem "actions"
   gem "params"
 end
@@ -28,7 +28,7 @@ end
 O Gemfile lista só o que a aplicação usa. Para usar todas, basta a `app_support`:
 
 ```ruby
-gem "app_support", git: "https://github.com/caiena/app_support.rb", tag: "v0.1.0"
+gem "app_support", git: "https://github.com/caiena/app_support.rb", tag: "v0.2.0"
 ```
 
 **Todas as gems daqui precisam vir de um só bloco `git`.** No rubygems.org, `params`, `actions`, `models` e
